@@ -3,7 +3,7 @@ name = "amazon-autotest"
 version = "0.1.0"
 description = ""
 authors = [
-    {name = "zero",email = "viktorkin0511@gmail.com"}
+    { name = "zero", email = "viktorkin0511@gmail.com" }
 ]
 requires-python = ">=3.15"
 dependencies = [
@@ -19,5 +19,6 @@ dev = [
     "pytest-playwright (>=0.10.0,<0.11.0)",
     "allure-pytest (>=2.16.2,<3.0.0)",
     "requests (>=2.34.2,<3.0.0)",
-    "pydantic-settings (>=2.16.4,<3.0.0)"
+    "pydantic-settings (>=2.16.4,<3.0.0)",
+    "playwright (==1.64.0)"
 ]

@@ -1,8 +1,14 @@
-from playwright.sync_api import Page, expect
+from playwright.sync_api import Page
+
+from pages.business_register_page import BusinessRegisterPage
+
 
 def test_signing_with_invalid_email_shows_error_message(page: Page):
-    page.goto("/business/register/org/landing")
-    expect(page.get_by_test_id("businessEmail-field-id")).to_be_visible()
-    page.get_by_role("textbox", name="Enter an email").fill("viktorkin0511gmail.com")
-    page.get_by_role("button", name="Get started").click()
-    expect(page.get_by_role("alert", name="Please enter a valid email"))
+    business_register_page = BusinessRegisterPage(page)
+    email = "viktorkin0511gmail.com"
+    (
+        business_register_page
+        .open_and_check()
+        .enter_email(email)
+        .check_invalid_email_alert()
+    )

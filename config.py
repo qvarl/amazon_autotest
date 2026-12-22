@@ -5,7 +5,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import model_validator
 
 ALLOWED_BROWSERS = {
-    "chromium": ("1.65.2", "1.65.2-min"),
+    "chromium": ("1.66.0", "1.65.2", "1.65.2-min"),
     "firefox": ("1.65.2", "1.66.0"),
     "webkit": "1.66.0",
 }
@@ -18,7 +18,7 @@ ALLOWED_RESOLUTION = {
 class Settings(BaseSettings):
     base_url: str = "https://www.amazon.com"
     browser: Literal["chromium", "firefox", "webkit"] = "chromium"
-    browser_version: str = "1.65.2"
+    browser_version: str = "1.66.0"
     screen_resolution: str = "1920x1080x24"
     headless: bool = False
     timeout: int = 30000
