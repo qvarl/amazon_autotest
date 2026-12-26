@@ -1,13 +1,18 @@
-from playwright.sync_api import Page, expect
-import re
+import allure
+from playwright.sync_api import Page
+from pages.main_page import MainPage
+from data.item_data import get_random_id
 
-def test_search_product_returns_relevant_results(page: Page):
-    page.goto("/")
-    page.get_by_role("searchbox", name="Amazon").fill("B0B5F9SZW7")
-    page.get_by_role("searchbox", name="Amazon").press("Enter")
-    page.get_by_role("searchbox", name="Amazon").press("Enter")
-    expect(page).to_have_url(re.compile(rf"k=B0B5F9SZW7"))
-    expect(
-        page.get_by_role("heading", name="B0B5F9SZW7").filter(has=page.locator(".a-size-base"))).to_be_visible()
-
-    expect(page.locator(f'[data-asin="B0B5F9SZW7"]')).to_be_visible()
+@allure.suite("Поиск")
+@allure.title("Поиск продукта по его ID озвращает релевантный результат")
+def test_search_product_by_id_returns_relevant_results(page: Page):
+    main_page = MainPage(page)
+    item_id = get_random_id()
+    (
+        main_page
+        .open_and_check()
+        .enter_search_query(item_id)
+        .check_url(item_id)
+        .check_heading(item_id)
+        .check_product_by_id(item_id)
+    )
