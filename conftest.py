@@ -46,6 +46,9 @@ def page(browser, browser_context_args):
 
     yield page
 
+    if settings.is_selenoid:
+        page.wait_for_timeout(1000)
+
     context.close()
 
 
