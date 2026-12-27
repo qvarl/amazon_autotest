@@ -22,5 +22,6 @@ class HeaderComponent:
 
     @allure.step("Проверить, что выбран радиобатон: {option}")
     def check_radiobutton(self, option: str) -> HeaderComponent:
-        expect(self.page.get_by_role("link", name=f"{option}")).to_have_attribute("aria-current", "true")
+        expect(self.page.get_by_role("dialog")
+               .get_by_role("link", name=f"{option}")).to_have_attribute("aria-current", "true")
         return self
