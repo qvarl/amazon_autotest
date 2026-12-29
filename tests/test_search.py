@@ -11,7 +11,7 @@ def test_search_product_by_id_returns_relevant_results(page: Page):
     (
         main_page
         .open_and_check()
-        .enter_search_query(item_id)
+        .header.enter_search_query(item_id)
         .check_url(item_id)
         .check_heading(item_id)
         .check_product_by_id(item_id)

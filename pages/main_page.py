@@ -26,12 +26,6 @@ class MainPage:
         expect(self.window_container).to_be_visible()
         return self
 
-    @allure.step("Ввести и применить поисковой запрос: {search_query}")
-    def enter_search_query(self, search_query: str) -> MainPage:
-        self.searchbox.fill(search_query)
-        self.searchbox.press("Enter")
-        return self
-
     @allure.step("Проверить, что в урле есть значение: {search_query}")
     def check_url(self, search_query: str) -> MainPage:
         expect(self.page).to_have_url(re.compile(rf"k={search_query}"))
